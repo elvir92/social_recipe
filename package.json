@@ -5,10 +5,10 @@
   "type": "module",
   "description": "Phased AI recipe: from an Instagram brand to three finished posts",
   "scripts": {
-    "cutout": "python3 scripts/cutout.py inputs/assets/creatine-pouch.jpg inputs/assets/creatine-pouch-cutout.png 26 --hull --erode=5",
+    "cutout": "node scripts/cutout-all.mjs",
     "slides": "node scripts/build-slides.mjs",
     "render": "node scripts/render.mjs",
-    "reel": "node scripts/render-reel.mjs phases/03-create/post-3/reel.html output/post-3/reel.mp4 --seconds 12 --fps 30 --cover 11.5",
+    "reel": "node scripts/render-reel.mjs",
     "captions": "node scripts/write-captions.mjs",
     "pdf": "node scripts/pdf.mjs",
     "gen:images": "node scripts/gen-media.mjs images",

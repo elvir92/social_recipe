@@ -4,8 +4,14 @@
   "website": "https://gymbeam.hr",
   "why_this_brand": "Recommended in the task; large, consistent visual identity (signature orange, own-brand packaging) and an active Croatian-language profile, so brand fit can be judged. Own-brand products with detailed product pages give verifiable facts.",
   "products": [
-    { "name": "100% Kreatin (Creatine Monohydrate) – GymBeam", "url": "https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html" },
-    { "name": "Just Whey Grass-Fed Protein – GymBeam", "url": "https://gymbeam.hr/protein-just-whey-gymbeam.html" }
+    {
+      "name": "100% Kreatin (Creatine Monohydrate) – GymBeam",
+      "url": "https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html"
+    },
+    {
+      "name": "Just Whey Grass-Fed Protein – GymBeam",
+      "url": "https://gymbeam.hr/protein-just-whey-gymbeam.html"
+    }
   ],
   "audience": "Active people 18–35 in Croatia who train in the gym or at home; beginners to intermediate supplement users who follow the brand for tips, deals and products.",
   "goals": [
@@ -13,7 +19,11 @@
     "Post 2: purchase interest (clicks to the product / profile link)",
     "Post 3: comments (conversation, reach)"
   ],
-  "formats": ["carousel", "single image", "reel"],
+  "formats": [
+    "carousel",
+    "single image",
+    "reel"
+  ],
   "inspiration": [
     "GymBeam's own seasonal 'Merry Fitmas' and Black Friday posts (bold text overlays, warm home settings)",
     "Myth-vs-fact educational carousels common in fitness nutrition accounts"
@@ -30,9 +40,13 @@
       "inputs/assets/creatine-pouch.jpg (official packshot from gymbeam.hr)",
       "inputs/assets/just-whey-chocolate-2kg.jpg (official packshot from gymbeam.hr)"
     ],
-    "references": ["inputs/references/instagram/ig-01..04 (screenshots of @gymbeamhr)"]
+    "references": [
+      "inputs/references/instagram/ig-01..04 (screenshots of @gymbeamhr)"
+    ]
   },
   "language": "hr-HR",
   "answered_by": "default (demonstration run; answers prepared by the submitter)",
-  "date": "2026-11-29"
+  "date": "2026-11-29",
+  "logo_file": "inputs/assets/gymbeam-wordmark.svg",
+  "handle": "@gymbeamhr"
 }

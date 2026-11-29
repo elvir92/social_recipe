@@ -1,6 +1,6 @@
 // Optional Grok Imagine (xAI) step.
 //   node scripts/gen-media.mjs images  -> background images for posts with background_prompt
-//   node scripts/gen-media.mjs video   -> image-to-video from output/post-3/cover.png
+//   node scripts/gen-media.mjs video   -> image-to-video from the reel's cover.png
 // Requires XAI_API_KEY in .env and the optional deps ai@7 + @ai-sdk/xai@5 (npm install). Skips files that already exist (resumable).
 // Every call is appended to phases/03-create/generation-log.json.
 // Image models must never draw the product or the logo (see CLAUDE.md rule 4).
@@ -41,8 +41,10 @@ if (mode === 'images') {
   }
 } else if (mode === 'video') {
   const model = process.env.XAI_VIDEO_MODEL || 'grok-imagine-video-1.5';
-  const src = path.join(root, 'output/post-3/cover.png');
-  const out = path.join(root, 'output/post-3/reel-grok.mp4');
+  const reel = plan.find((p) => p.format === 'reel');
+  if (!reel) { console.log('No reel in plan.json: nothing to animate.'); process.exit(0); }
+  const src = path.join(root, `output/post-${reel.id}/cover.png`);
+  const out = path.join(root, `output/post-${reel.id}/reel-grok.mp4`);
   if (fs.existsSync(out)) { console.log(`skip ${out}`); process.exit(0); }
   const prompt = 'Subtle slow push-in camera move, soft light flicker, keep all text and the product label perfectly still and unchanged.';
   const t0 = Date.now();

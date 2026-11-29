@@ -1,0 +1,8 @@
+[
+  { "in": "inputs/assets/creatine-pouch.jpg", "out": "inputs/assets/creatine-pouch-cutout.png", "tolerance": 26, "hull": true, "erode": 5 },
+  { "in": "inputs/assets/just-whey-chocolate-2kg.jpg", "out": "inputs/assets/just-whey-cutout.png", "tolerance": 10, "hull": true, "erode": 1 },
+  { "in": "inputs/assets/just-whey-chocolate-milkshake-1kg.jpg", "out": "inputs/assets/just-whey-chocolate-milkshake-1kg-cutout.png", "tolerance": 10, "hull": true, "erode": 2 },
+  { "in": "inputs/assets/just-whey-salted-caramel-1kg.jpg", "out": "inputs/assets/just-whey-salted-caramel-1kg-cutout.png", "tolerance": 10, "hull": true, "erode": 2 },
+  { "in": "inputs/assets/just-whey-cookies-cream-1kg.jpg", "out": "inputs/assets/just-whey-cookies-cream-1kg-cutout.png", "tolerance": 10, "hull": true, "erode": 2 },
+  { "in": "inputs/assets/just-whey-unflavoured-1kg.jpg", "out": "inputs/assets/just-whey-unflavoured-1kg-cutout.png", "tolerance": 10, "hull": true, "erode": 2 }
+]
