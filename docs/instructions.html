@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GymBeam recipe — instructions and review</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 13mm; }
+body { font-family: 'Inter', 'Montserrat', sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1a1a1a; }
+h1 { font-family: 'Montserrat'; font-weight: 900; font-size: 18pt; margin: 0 0 2pt; letter-spacing: -.01em; }
+h1 span { color: #EE4E22; }
+.meta { color: #666; font-size: 8.6pt; margin-bottom: 8pt; }
+h2 { font-family: 'Montserrat'; font-weight: 800; font-size: 10.8pt; margin: 10pt 0 3pt; color: #EE4E22; text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 0 0 4pt; }
+ul, ol { margin: 0 0 4pt; padding-left: 14pt; }
+li { margin-bottom: 1.5pt; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; background: #f3f0ec; padding: 0 2pt; border-radius: 2pt; }
+pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.2pt; background: #f3f0ec; padding: 5pt 7pt; border-radius: 4pt; margin: 2pt 0 5pt; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 8.7pt; margin: 2pt 0 5pt; }
+th, td { text-align: left; vertical-align: top; padding: 3pt 5pt; border-bottom: 1px solid #e4dfd9; }
+th { background: #141414; color: #fff; font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+.box { border-left: 3pt solid #EE4E22; padding: 3pt 8pt; background: #faf7f4; margin: 3pt 0 5pt; }
+</style></head>
+<body>
+
+<h1>From an Instagram brand to three finished posts — <span>GymBeam Hrvatska</span></h1>
+<div class="meta">Profile: instagram.com/gymbeamhr · Shop: gymbeam.hr · Run date: 29 Nov 2026 · Posts and copy in Croatian</div>
+
+<h2>What is delivered</h2>
+<table>
+<tr><th>#</th><th>Format</th><th>Goal</th><th>Concept</th><th>Files</th></tr>
+<tr><td>1</td><td>Carousel, 7 × 1080×1350</td><td>Saves</td><td>"Kreatin: 5 mitova koje još uvijek slušaš u teretani" — myth vs. truth from GymBeam's own product page, ends on 100% Kreatin</td><td>output/post-1/</td></tr>
+<tr><td>2</td><td>Single image 1080×1350</td><td>Purchase interest</td><td>Just Whey hero in brand orange: "Protein iz mlijeka krava s pašnjaka" + 4 verified reasons</td><td>output/post-2/</td></tr>
+<tr><td>3</td><td>Reel 1080×1920, 12 s</td><td>Comments</td><td>"Reci mi koji Just Whey okus piješ i reći ću ti tko si" — 4 flavour personalities, one-word comment prompt</td><td>output/post-3/</td></tr>
+</table>
+<p>Each folder has the media in posting order and <code>caption.md</code> (format, goal, rationale, caption, hashtags). Sources: <code>phases/01-analysis/sources.md</code>.</p>
+
+<h2>How to run and configure</h2>
+<pre>npm install            # Playwright; set CHROME_PATH or run: npx playwright install chromium
+cp .env.example .env   # optional XAI_API_KEY (Grok Imagine). No keys are included.
+claude "Read CLAUDE.md and run the recipe from the first unfinished phase."</pre>
+<p><b>Tools and models:</b> Claude Opus 5.5 as the agent (Claude Code / Claude with a browser tool) for briefing, analysis, plan, copy, HTML and review · Playwright + Chrome for HTML→PNG · ffmpeg (H.264, CRF 18, yuv420p, 30 fps) for the reel · Python/Pillow for packshot cut-outs · <i>optional</i> Grok Imagine (xAI) for backgrounds and image-to-video. Grok was <b>not</b> used in this run (no key); the recipe falls back to CSS backgrounds and still finishes.</p>
+<p><b>Human actions required:</b> answer the brief (or accept defaults) · approve or edit the plan at the Phase 02 checkpoint · add a trending sound to the reel when publishing. Nothing else is touched by hand: all copy lives in <code>plan.json</code> and every image is rebuilt from it by script.</p>
+
+<h2>Phases (each writes files, so a run resumes from the first missing output)</h2>
+<table>
+<tr><th>Phase</th><th>Input</th><th>What it does</th><th>Output</th></tr>
+<tr><td>00 Brief</td><td>user answers, links, uploads</td><td>9 short questions, defaults allowed</td><td>inputs/brief.json</td></tr>
+<tr><td>01 Analysis</td><td>brief, Instagram, website</td><td>screenshots the grid, reads alt texts, samples colours; reads product pages; copies the official wordmark SVG and packshots</td><td>analysis.md (brand tokens), sources.md (verified / assumptions / not accessible), inputs/assets/</td></tr>
+<tr><td>02 Plan</td><td>analysis, sources</td><td>3 posts: goal, format, concept, all slide text, captions, fact trail. <b>Human checkpoint.</b></td><td>plan.json, plan.md</td></tr>
+<tr><td>03 Create</td><td>plan.json, assets</td><td>brand.css from tokens → HTML per slide → PNG; animated HTML → MP4; captions</td><td>phases/03-create/, output/</td></tr>
+<tr><td>04 Review</td><td>output, sources</td><td>9-point checklist on every file and reel frames; fix and re-render</td><td>review.md</td></tr>
+<tr><td>05 Delivery</td><td>everything</td><td>this PDF, transcript export, ZIP without secrets</td><td>docs/, transcripts/, ZIP</td></tr>
+</table>
+
+<h2>Key decisions</h2>
+<ul>
+<li><b>Layout in HTML/CSS, not an image model.</b> The brief demands an accurate logo and packaging. Image models still misspell labels, so posts are built from the official packshots and the wordmark SVG taken from gymbeam.hr. AI writes the copy and the layout code; it never draws the product.</li>
+<li><b>Deterministic reel.</b> All motion is CSS; the renderer pauses every animation and seeks frame by frame. Re-running gives the same video for the same plan.</li>
+<li><b>Fact trail.</b> Every on-media fact must exist in sources.md as [VERIFIED] with URL and date. No prices on media (they change daily). Creatine uses only the EU-authorised claim with its 3 g/day condition.</li>
+<li><b>No people.</b> Optional per the brief; skipping them removes identity-consistency and likeness risks and lets the orange packaging carry recognition.</li>
+<li><b>Goal mix</b> follows the analysis: the grid is reel- and deal-heavy with little education → an educational carousel for saves, a clean product hero for intent, a meme-style reel for comments.</li>
+</ul>
+
+<h2>How results were checked</h2>
+<p>Phase 04 opens every PNG and 8 reel frames and scores a 9-point checklist (facts traced, no prices/fake proof, EU claim wording, official assets undistorted, brand colours, phone readability and IG safe zones, Croatian spelling, hook/CTA vs. goal, file specs via ffprobe). Fixes in this run: myth-slide spacing, bullet text running under the packshot, headline overlapping the jar, logo invisible on light reel scenes, and a cut-out bug that erased white labels (fixed with a convex-hull mask that never changes product pixels).</p>
+
+<div class="box"><b>Example of refining an AI suggestion.</b> The draft badge said "22,5 g proteina". The product page gives 22.5 g in the spec table but promises "najmanje 22 g" in the description. I changed it to "22 g+" so the post never overstates. In the same pass I removed an unsourced caption line ("Zašto ga ljudi stalno ponovno naručuju") and a "bez dodanog šećera" badge, because the page contradicts itself on sugar.</div>
+
+<h2>Limitations and what may vary on a re-run</h2>
+<ul>
+<li>Instagram shows logged-out visitors only the header and ~12–24 recent posts; captions and engagement are hidden. Analysis uses those plus alt texts (stated in sources.md).</li>
+<li>Ratings, review counts and the product range change; the run records the read date. Copy wording, concepts and layout details will differ between runs; brand colours, assets, fact rules and the three goals stay fixed.</li>
+<li>Packshots are 700 px web images (sharp on a phone, soft when zoomed). Fonts are close open-licence matches (Montserrat, Anton), not GymBeam's own.</li>
+<li>The reel has a silent track; audio is chosen in the Instagram app.</li>
+</ul>
+
+<h2>Time</h2>
+<p>Active work ≈ 1 h (research and analysis 15 min, recipe and scripts 20 min, plan and copy 10 min, review and fixes 15 min). Waiting for generation ≈ 2 min (slide renders ~10 s, reel capture 47 s + encode). With Grok Imagine enabled, add ~1–3 min of generation wait.</p>
+
+<h2>Proposed improvement: a recipe that learns</h2>
+<p><b>Data:</b> for each published post, store plan.json + Insights after 7 days (reach, saves, shares, comments, link clicks, watch-through for reels) + the human edits made at the Phase 02 checkpoint + comment themes (an LLM tags comments: question, flavour mention, complaint, tag-a-friend).</p>
+<p><b>What changes:</b> a <code>learnings.json</code> file read by Phase 02. It holds (a) weights per format × goal × topic, computed as the post's metric divided by the account's 30-day median, (b) rules distilled from repeated human edits ("never use the spec-field protein number"; "keep captions under 600 characters"), (c) open questions from comments that become next topics. The plan prompt must justify each post against these learnings.</p>
+<p><b>Proving it is better:</b> keep the old prompt as control. For 4–6 weeks, alternate weeks between plans from the old and new version (same posting slots, a mix of formats), compare each goal's metric against the account median, and count human edits per plan (fewer edits = better plans). Promote the new version only if it wins on the target metrics without raising the error rate in the Phase 04 checklist.</p>
+
+</body></html>

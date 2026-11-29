@@ -39,6 +39,6 @@ phases/03-create       brand.css, HTML sources per post, generation-log.json
 phases/04-review       review.md (checklist, fixes, refinements)
 scripts/               build-slides, render (PNG), render-reel (MP4), cutout, captions, gen-media (Grok)
 output/                finished posts
-docs/                  instructions.md / .pdf
+docs/                  instructions.html / .pdf, planning-notes.md
 transcripts/           session export
 ```
