@@ -1,13 +1,14 @@
 // Optional Grok Imagine (xAI) step.
 //   node scripts/gen-media.mjs images  -> background images for posts with background_prompt
 //   node scripts/gen-media.mjs video   -> image-to-video from output/post-3/cover.png
-// Requires XAI_API_KEY in .env. Skips files that already exist (resumable).
+// Requires XAI_API_KEY in .env and the optional deps ai@7 + @ai-sdk/xai@5 (npm install). Skips files that already exist (resumable).
 // Every call is appended to phases/03-create/generation-log.json.
 // Image models must never draw the product or the logo (see CLAUDE.md rule 4).
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 try { (await import('dotenv')).config({ path: path.join(root, '.env') }); } catch {}
 
 const mode = process.argv[2];
@@ -24,7 +25,7 @@ const save = () => fs.writeFileSync(logPath, JSON.stringify(log, null, 2));
 const plan = JSON.parse(fs.readFileSync(path.join(root, 'phases/02-plan/plan.json'), 'utf8'));
 
 if (mode === 'images') {
-  const model = process.env.XAI_IMAGE_MODEL || 'grok-imagine-image';
+  const model = process.env.XAI_IMAGE_MODEL || 'grok-imagine-image-2.0';
   for (const post of plan) {
     if (!post.background_prompt) continue;
     const out = path.join(root, `phases/03-create/post-${post.id}/assets/background.png`);
@@ -39,7 +40,7 @@ if (mode === 'images') {
     console.log(`✓ ${out}`);
   }
 } else if (mode === 'video') {
-  const model = process.env.XAI_VIDEO_MODEL || 'grok-imagine-video';
+  const model = process.env.XAI_VIDEO_MODEL || 'grok-imagine-video-1.5';
   const src = path.join(root, 'output/post-3/cover.png');
   const out = path.join(root, 'output/post-3/reel-grok.mp4');
   if (fs.existsSync(out)) { console.log(`skip ${out}`); process.exit(0); }
