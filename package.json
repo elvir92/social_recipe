@@ -1,0 +1,22 @@
+{
+  "name": "gymbeam-instagram-recipe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phased AI recipe: from an Instagram brand to three finished posts",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "reel": "node scripts/render-reel.mjs phases/03-create/post-3/reel.html output/post-3/reel.mp4 --seconds 12 --fps 30",
+    "gen:images": "node scripts/gen-media.mjs images",
+    "gen:video": "node scripts/gen-media.mjs video",
+    "build": "npm run render && npm run reel"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "optionalDependencies": {
+    "@ai-sdk/xai": "^2.0.0",
+    "ai": "^5.0.0",
+    "dotenv": "^16.4.0"
+  }
+}
