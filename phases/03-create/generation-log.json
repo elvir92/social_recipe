@@ -1,0 +1,6 @@
+[
+  { "tool": "Claude (Opus 5.5, agent)", "kind": "analysis, plan, copy, HTML layout, review", "post": "all", "at": "2026-11-29" },
+  { "tool": "xai grok-imagine", "kind": "skipped", "reason": "XAI_API_KEY not set in this run; CSS backgrounds used instead (recipe allows this)", "at": "2026-11-29" },
+  { "tool": "playwright + system Chrome", "kind": "render", "files": "output/post-1/slide-01..07.png, output/post-2/slide-01.png", "at": "2026-11-29" },
+  { "tool": "playwright + ffmpeg (libx264, preset veryfast, crf 18, yuv420p)", "kind": "reel", "files": "output/post-3/reel.mp4, cover.png", "frames": 360, "capture_seconds": 46.6, "at": "2026-11-29" }
+]
