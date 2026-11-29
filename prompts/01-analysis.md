@@ -32,8 +32,13 @@ Note contradictions on the page instead of choosing one silently.
 Collect official assets from the website, never from third parties:
 - the logo/wordmark SVG from the site header (copy the `<svg>` outerHTML into
   `inputs/assets/<brand>-wordmark.svg`);
-- one clean packshot per product (open the image URL alone, viewport = image size,
+- one clean packshot per product or variant you plan to show (find the URLs in the
+  product page's image gallery; open each image alone, viewport = image size,
   screenshot → `inputs/assets/<product>.jpg`).
+- list every packshot in `inputs/assets/cutouts.json` and run `npm run cutout`
+  (`scripts/cutout.py`: removes the white studio background without touching product
+  pixels; use `"hull": true` when the white label touches the outline, e.g. jars and
+  pouches). Open each `*-cutout.png` on a dark background and check the label is intact.
 
 ### D. Write the files
 `sources.md` — three sections:

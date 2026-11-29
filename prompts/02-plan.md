@@ -24,6 +24,23 @@ For each post decide:
   as [VERIFIED] is not allowed.
 - `background_prompt` (optional, English) if an image model should make a background
 
+### plan.json schema (read by `scripts/build-slides.mjs`)
+Each post: `id`, `title`, `goal`, `metric`, `format` (`carousel` | `single image` |
+`reel`), `size`, `concept`, `why_it_fits`, `caption`, `hashtags`, `facts_used`,
+optional `background_prompt`; reels also `seconds` and `audio`.
+- Carousel / single image → `slides[]`, each with `n` and a `type`:
+  - `cover`: `kicker`, `headline`, `highlight` (part of the headline in brand colour), `sub`, `asset`
+  - `myth`: `num`, `myth`, `truth`, `note`, `legal`
+  - `product`: `kicker`, `headline`, `bullets[]`, `rating`, `cta`, `legal`, `asset`
+  - `hero`: `kicker`, `headline`, `badges[]`, `rating`, `cta`, `asset`
+- Reel → `frames[]` on one timeline (`from`/`to` in seconds), each with a `type`:
+  - `hook`: `text`, `text2`
+  - `card`: `title`, `line`, `emoji`, `asset`
+  - `end`: `text`, `sub`, `asset`
+- `asset` is a path to a file in `inputs/assets/` (use the `*-cutout.png` versions).
+If a concept needs a layout that no type covers, add a template to
+`scripts/build-slides.mjs` and give it a new type; never hand-edit generated HTML.
+
 Rules: follow CLAUDE.md hard rules. Prefer a hook in the first slide/second. Keep
 on-media text short (≤ 12 words per block). Write natural Croatian (ijekavica,
 Croatian vocabulary: "tjedan", "tisuća", "okus", "mjerica").

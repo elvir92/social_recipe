@@ -9,34 +9,31 @@
 
 1. **Brand stylesheet.** Write `phases/03-create/brand.css` from the brand tokens in
    analysis.md: CSS variables for colours, font stacks (only fonts installed on this
-   machine; check with `fc-list`), radius, and reusable classes (headline, tag,
-   badge, logo, legal line). Use the wordmark SVG from `inputs/assets/` for the logo,
-   recoloured with `fill` only.
+   machine; check with `fc-list`), radius, and the shared classes the templates use
+   (`h1`, `h2`, `body`, `kicker`, `label`, `pill`, `packshot`, `logo`…). The logo is
+   the wordmark SVG from `inputs/brief.json › logo_file`, recoloured by `fill` only.
 
-2. **Optional backgrounds.** If `XAI_API_KEY` is set and a post has
-   `background_prompt`, run `node scripts/gen-media.mjs images` (Grok Imagine). The
-   script skips files that exist and logs to `generation-log.json`. If no key, use
-   CSS gradients/shapes in brand colours. Never let an image model draw the product
-   or logo.
+2. **Optional backgrounds.** If `XAI_API_KEY` is set, run `npm run gen:images`
+   (Grok Imagine; posts with `background_prompt` get
+   `phases/03-create/post-N/assets/background.png`, which the `hero` template uses).
+   It skips existing files and logs to `generation-log.json`. Without a key, the
+   templates use CSS gradients. Never let an image model draw the product or logo.
 
-3. **Slides.** For each post, write one HTML file per slide in
-   `phases/03-create/post-N/slide-NN.html` (fixed size from plan.json, `<body>`
-   exactly that size, linking `../brand.css`). Place the official packshot as an
-   `<img>`; do not crop off the label. Text comes verbatim from plan.json.
+3. **Build HTML from the plan:** `npm run slides` (`scripts/build-slides.mjs`).
+   One HTML file per slide (`post-N/slide-NN.html`) and one `post-N/reel.html` per
+   reel, all text taken verbatim from plan.json. It fails loudly on a missing asset
+   or an unknown slide type.
 
-4. **Reel.** Write `phases/03-create/post-3/reel.html`: one page, 1080×1920, all
-   motion as CSS animations on a single timeline (`animation-play-state` is
-   controlled by the renderer). Total length from plan.json.
+4. **Render.**
+   - `npm run render` → PNGs in `output/post-N/` (Playwright + Chromium).
+   - `npm run reel` → `output/post-N/reel.mp4` (H.264, yuv420p, 30 fps, silent
+     track) + `cover.png`, for every reel in the plan. Length comes from `seconds`.
+   - Optional: `npm run gen:video` animates the reel cover with Grok Imagine
+     image-to-video (log it; check every label frame in Phase 04).
 
-5. **Render.**
-   - `node scripts/render.mjs` → PNGs in `output/post-N/` (same names as the HTML).
-   - `node scripts/render-reel.mjs phases/03-create/post-3/reel.html output/post-3/reel.mp4 --seconds 12 --fps 30`
-     → MP4 (H.264, yuv420p) plus `cover.png`.
-   - Optional: `node scripts/gen-media.mjs video` to animate a still with Grok
-     Imagine image-to-video (log it; check every frame of the label in Phase 04).
+5. **Captions.** `npm run captions` writes `output/post-N/caption.md` (format, goal,
+   rationale, caption, hashtags, files in posting order) from plan.json.
 
-6. **Captions.** Write `output/post-N/caption.md`: post number, format, goal, the
-   caption, hashtags, and a list of the files in posting order.
-
-7. Open a few rendered PNGs and one reel frame yourself before moving on. If text
-   overflows or the product is covered, fix the HTML and re-render that file only.
+6. Open a few rendered PNGs and reel frames yourself. Fix copy in plan.json or
+   layout in the template/brand.css, then rebuild (`npm run build`). Steps 3–5 in
+   one go: `npm run build`; everything incl. optional Grok and the PDF: `npm run all`.
