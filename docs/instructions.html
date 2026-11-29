@@ -3,11 +3,11 @@
 <title>GymBeam recipe — instructions and review</title>
 <style>
 @page { size: A4; margin: 14mm 15mm 13mm; }
-body { font-family: 'Inter', 'Montserrat', sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1a1a1a; }
+body { font-family: 'Inter', 'Montserrat', sans-serif; font-size: 9.3pt; line-height: 1.34; color: #1a1a1a; }
 h1 { font-family: 'Montserrat'; font-weight: 900; font-size: 18pt; margin: 0 0 2pt; letter-spacing: -.01em; }
 h1 span { color: #EE4E22; }
 .meta { color: #666; font-size: 8.6pt; margin-bottom: 8pt; }
-h2 { font-family: 'Montserrat'; font-weight: 800; font-size: 10.8pt; margin: 10pt 0 3pt; color: #EE4E22; text-transform: uppercase; letter-spacing: .04em; }
+h2 { font-family: 'Montserrat'; font-weight: 800; font-size: 10.5pt; margin: 8pt 0 2.5pt; color: #EE4E22; text-transform: uppercase; letter-spacing: .04em; }
 p { margin: 0 0 4pt; }
 ul, ol { margin: 0 0 4pt; padding-left: 14pt; }
 li { margin-bottom: 1.5pt; }
@@ -36,17 +36,18 @@ th { background: #141414; color: #fff; font-weight: 700; }
 <h2>How to run and configure</h2>
 <pre>npm install            # Playwright; set CHROME_PATH or run: npx playwright install chromium
 cp .env.example .env   # optional XAI_API_KEY (Grok Imagine). No keys are included.
-claude "Read CLAUDE.md and run the recipe from the first unfinished phase."</pre>
-<p><b>Tools and models:</b> Claude Opus 5.5 as the agent (Claude Code / Claude with a browser tool) for briefing, analysis, plan, copy, HTML and review · Playwright + Chrome for HTML→PNG · ffmpeg (H.264, CRF 18, yuv420p, 30 fps) for the reel · Python/Pillow for packshot cut-outs · <i>optional</i> Grok Imagine (xAI) for backgrounds and image-to-video. Grok was <b>not</b> used in this run (no key); the recipe falls back to CSS backgrounds and still finishes.</p>
+claude "Read CLAUDE.md and run the recipe from the first unfinished phase."
+npm run build          # rebuild media from plan.json only: HTML → PNG + MP4 + captions</pre>
+<p><b>Tools and models:</b> Claude Opus 5.5 as the agent (Claude Code / Claude with a browser tool) for briefing, analysis, plan, copy, HTML and review · Playwright + Chrome for HTML→PNG · ffmpeg (H.264, CRF 18, yuv420p, 30 fps) for the reel · Python/Pillow for packshot cut-outs · <i>optional</i> Grok Imagine (xAI, models <code>grok-imagine-image-2.0</code> / <code>grok-imagine-video-1.5</code> via AI SDK 7) for backgrounds and image-to-video. Grok was <b>not</b> used in this run (no key); the recipe falls back to CSS backgrounds and still finishes.</p>
 <p><b>Human actions required:</b> answer the brief (or accept defaults) · approve or edit the plan at the Phase 02 checkpoint · add a trending sound to the reel when publishing. Nothing else is touched by hand: all copy lives in <code>plan.json</code> and every image is rebuilt from it by script.</p>
 
 <h2>Phases (each writes files, so a run resumes from the first missing output)</h2>
 <table>
 <tr><th>Phase</th><th>Input</th><th>What it does</th><th>Output</th></tr>
 <tr><td>00 Brief</td><td>user answers, links, uploads</td><td>9 short questions, defaults allowed</td><td>inputs/brief.json</td></tr>
-<tr><td>01 Analysis</td><td>brief, Instagram, website</td><td>screenshots the grid, reads alt texts, samples colours; reads product pages; copies the official wordmark SVG and packshots</td><td>analysis.md (brand tokens), sources.md (verified / assumptions / not accessible), inputs/assets/</td></tr>
+<tr><td>01 Analysis</td><td>brief, Instagram, website</td><td>screenshots the grid, reads alt texts, samples colours; reads product pages; copies the official wordmark SVG and packshots; background cut-outs from a manifest</td><td>analysis.md (brand tokens), sources.md (verified / assumptions / not accessible), inputs/assets/</td></tr>
 <tr><td>02 Plan</td><td>analysis, sources</td><td>3 posts: goal, format, concept, all slide text, captions, fact trail. <b>Human checkpoint.</b></td><td>plan.json, plan.md</td></tr>
-<tr><td>03 Create</td><td>plan.json, assets</td><td>brand.css from tokens → HTML per slide → PNG; animated HTML → MP4; captions</td><td>phases/03-create/, output/</td></tr>
+<tr><td>03 Create</td><td>plan.json, assets</td><td>brand.css from tokens; <code>npm run build</code>: plan.json → HTML via templates chosen by slide type → PNG; animated HTML → MP4; captions</td><td>phases/03-create/, output/</td></tr>
 <tr><td>04 Review</td><td>output, sources</td><td>9-point checklist on every file and reel frames; fix and re-render</td><td>review.md</td></tr>
 <tr><td>05 Delivery</td><td>everything</td><td>this PDF, transcript export, ZIP without secrets</td><td>docs/, transcripts/, ZIP</td></tr>
 </table>
@@ -54,22 +55,23 @@ claude "Read CLAUDE.md and run the recipe from the first unfinished phase."</pre
 <h2>Key decisions</h2>
 <ul>
 <li><b>Layout in HTML/CSS, not an image model.</b> The brief demands an accurate logo and packaging. Image models still misspell labels, so posts are built from the official packshots and the wordmark SVG taken from gymbeam.hr. AI writes the copy and the layout code; it never draws the product.</li>
+<li><b>Plan-driven builder.</b> All copy, slide types and asset paths live in <code>plan.json</code>; the builder only maps each slide <code>type</code> to a template. Editing the plan and running <code>npm run build</code> reproduces every file.</li>
 <li><b>Deterministic reel.</b> All motion is CSS; the renderer pauses every animation and seeks frame by frame. Re-running gives the same video for the same plan.</li>
-<li><b>Fact trail.</b> Every on-media fact must exist in sources.md as [VERIFIED] with URL and date. No prices on media (they change daily). Creatine uses only the EU-authorised claim with its 3 g/day condition.</li>
+<li><b>Fact trail.</b> Every on-media fact must exist in sources.md as [VERIFIED] with URL and date. No prices on media (they change daily). Health claims are copied from the official Croatian EUR-Lex text of Regulation 432/2012 with their conditions.</li>
 <li><b>No people.</b> Optional per the brief; skipping them removes identity-consistency and likeness risks and lets the orange packaging carry recognition.</li>
 <li><b>Goal mix</b> follows the analysis: the grid is reel- and deal-heavy with little education → an educational carousel for saves, a clean product hero for intent, a meme-style reel for comments.</li>
 </ul>
 
 <h2>How results were checked</h2>
-<p>Phase 04 opens every PNG and 8 reel frames and scores a 9-point checklist (facts traced, no prices/fake proof, EU claim wording, official assets undistorted, brand colours, phone readability and IG safe zones, Croatian spelling, hook/CTA vs. goal, file specs via ffprobe). Fixes in this run: myth-slide spacing, bullet text running under the packshot, headline overlapping the jar, logo invisible on light reel scenes, and a cut-out bug that erased white labels (fixed with a convex-hull mask that never changes product pixels).</p>
+<p>Phase 04 opens every PNG and 8 reel frames and scores a 9-point checklist (facts traced, no prices/fake proof, EU claim wording, official assets undistorted, brand colours, phone readability and IG safe zones, Croatian spelling, hook/CTA vs. goal, file specs via ffprobe). Fixes in this run: myth-slide spacing, bullet text running under the packshot, headline overlapping the jar, logo invisible on light reel scenes, and a cut-out bug that erased white labels (fixed with a convex-hull mask that never changes product pixels). A second pass rebuilt everything from a fresh clone (byte-identical PNGs), fixed the Grok step's SDK versions, and gave each reel flavour its own packshot.</p>
 
-<div class="box"><b>Example of refining an AI suggestion.</b> The draft badge said "22,5 g proteina". The product page gives 22.5 g in the spec table but promises "najmanje 22 g" in the description. I changed it to "22 g+" so the post never overstates. In the same pass I removed an unsourced caption line ("Zašto ga ljudi stalno ponovno naručuju") and a "bez dodanog šećera" badge, because the page contradicts itself on sugar.</div>
+<div class="box"><b>Example of refining an AI suggestion.</b> The draft badge said "22,5 g proteina". The product page gives 22.5 g in the spec table but promises "najmanje 22 g" in the description. I changed it to "22 g+" so the post never overstates. In the same pass I removed an unsourced caption line ("Zašto ga ljudi stalno ponovno naručuju") and a "bez dodanog šećera" badge, because the page contradicts itself on sugar. Later, checking the creatine claim against the official EUR-Lex text showed the draft used a shop's paraphrase ("visokog intenziteta"); it now uses the legal wording ("velikog intenziteta", "koristan učinak") and its condition for adults who train intensively.</div>
 
 <h2>Limitations and what may vary on a re-run</h2>
 <ul>
 <li>Instagram shows logged-out visitors only the header and ~12–24 recent posts; captions and engagement are hidden. Analysis uses those plus alt texts (stated in sources.md).</li>
 <li>Ratings, review counts and the product range change; the run records the read date. Copy wording, concepts and layout details will differ between runs; brand colours, assets, fact rules and the three goals stay fixed.</li>
-<li>Packshots are 700 px web images (sharp on a phone, soft when zoomed). Fonts are close open-licence matches (Montserrat, Anton), not GymBeam's own.</li>
+<li>Packshots are the shop's web images (700–1400 px): sharp on a phone, soft when zoomed. Fonts are close open-licence matches (Montserrat, Anton), not GymBeam's own.</li>
 <li>The reel has a silent track; audio is chosen in the Instagram app.</li>
 </ul>
 
