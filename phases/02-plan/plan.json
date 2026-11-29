@@ -10,20 +10,87 @@
     "concept": "Myth-vs-truth carousel that clears up the five most common creatine myths with facts from GymBeam's own product page, ending on the product.",
     "why_it_fits": "The profile is reel- and deal-heavy with little pure education, while the site invests in articles. A reference-style carousel is the classic saveable format and puts GymBeam's best-reviewed own product (4.8, 9k+ reviews) in a helpful, not salesy, frame.",
     "slides": [
-      { "n": 1, "type": "cover", "kicker": "KREATIN", "headline": "5 mitova koje još uvijek slušaš u teretani", "sub": "Spremi 🔖 da ti bude pri ruci", "asset": "inputs/assets/creatine-pouch.jpg" },
-      { "n": 2, "type": "myth", "num": 1, "myth": "Bez faze punjenja ne djeluje.", "truth": "Punjenje (20 g dnevno prvi tjedan) samo brže zasiti mišiće. S 3 g dnevno do istog stigneš za otprilike 4 tjedna.", "note": "Punjenje nije nužno, samo je brže." },
-      { "n": 3, "type": "myth", "num": 2, "myth": "Piješ ga samo na dan treninga.", "truth": "Uzimaj ga svaki dan, i na dane odmora. Doba dana nije presudno, važna je redovitost.", "note": "" },
-      { "n": 4, "type": "myth", "num": 3, "myth": "Kreatin je samo za bodybuildere.", "truth": "Kreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama visokog intenziteta.*", "note": "Sprintevi, intervali, timski sportovi – ne samo bench.", "legal": "*Povoljan učinak postiže se dnevnim unosom od 3 g kreatina." },
-      { "n": 5, "type": "myth", "num": 4, "myth": "Kreatin nije za vegane.", "truth": "Kreatin monohidrat nije životinjskog podrijetla. GymBeam 100% Kreatin prikladan je za vegane.", "note": "" },
-      { "n": 6, "type": "myth", "num": 5, "myth": "Što više, to bolje.", "truth": "Osnova je 3 g dnevno. Jedna mjerica (5 g) jednom dnevno, u 250–300 ml vode ili soka.", "note": "" },
-      { "n": 7, "type": "product", "headline": "100% Kreatin", "bullets": ["100 % mikronizirani kreatin monohidrat", "Proizveden u Njemačkoj", "Svaka serija testirana u neovisnim laboratorijima", "Na Cologne Listi®"], "rating": "4,8 ★ · 9.000+ recenzija na gymbeam.hr", "cta": "Link u opisu profila", "legal": "Dodatak prehrani nije zamjena za raznoliku i uravnoteženu prehranu ni zdrav način života.", "asset": "inputs/assets/creatine-pouch.jpg" }
+      {
+        "n": 1,
+        "type": "cover",
+        "kicker": "KREATIN",
+        "headline": "5 mitova koje još uvijek slušaš u teretani",
+        "sub": "Spremi 🔖 da ti bude pri ruci",
+        "asset": "inputs/assets/creatine-pouch-cutout.png",
+        "highlight": "5 mitova"
+      },
+      {
+        "n": 2,
+        "type": "myth",
+        "num": 1,
+        "myth": "Bez faze punjenja ne djeluje.",
+        "truth": "Punjenje (20 g dnevno prvi tjedan) samo brže zasiti mišiće. S 3 g dnevno do istog stigneš za otprilike 4 tjedna.",
+        "note": "Punjenje nije nužno, samo je brže."
+      },
+      {
+        "n": 3,
+        "type": "myth",
+        "num": 2,
+        "myth": "Piješ ga samo na dan treninga.",
+        "truth": "Uzimaj ga svaki dan, i na dane odmora. Doba dana nije presudno, važna je redovitost.",
+        "note": ""
+      },
+      {
+        "n": 4,
+        "type": "myth",
+        "num": 3,
+        "myth": "Kreatin je samo za bodybuildere.",
+        "truth": "Kreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama velikog intenziteta.*",
+        "note": "Za odrasle koji intenzivno treniraju – ne samo za bodybuildere.",
+        "legal": "*Koristan učinak postiže se dnevnim unosom 3 g kreatina."
+      },
+      {
+        "n": 5,
+        "type": "myth",
+        "num": 4,
+        "myth": "Kreatin nije za vegane.",
+        "truth": "Kreatin monohidrat nije životinjskog podrijetla. GymBeam 100% Kreatin prikladan je za vegane.",
+        "note": ""
+      },
+      {
+        "n": 6,
+        "type": "myth",
+        "num": 5,
+        "myth": "Što više, to bolje.",
+        "truth": "Osnova je 3 g dnevno. Jedna mjerica (5 g) jednom dnevno, u 250–300 ml vode ili soka.",
+        "note": ""
+      },
+      {
+        "n": 7,
+        "type": "product",
+        "headline": "100% Kreatin",
+        "bullets": [
+          "100 % mikronizirani kreatin monohidrat",
+          "Proizveden u Njemačkoj",
+          "Svaka serija testirana u neovisnim laboratorijima",
+          "Na Cologne Listi®"
+        ],
+        "rating": "4,8 ★ · 9.000+ recenzija na gymbeam.hr",
+        "cta": "Link u opisu profila",
+        "legal": "Dodatak prehrani nije zamjena za raznoliku i uravnoteženu prehranu ni zdrav način života.",
+        "asset": "inputs/assets/creatine-pouch-cutout.png",
+        "kicker": "TVOJ IZBOR"
+      }
     ],
-    "caption": "Oko kreatina kruži više mitova nego ponavljanja u tvom setu 😅\n\nProđi kroz 5 najčešćih i spremi 🔖 objavu za idući put kad netko u svlačionici krene s „ali čuo sam da…”\n\n✔️ punjenje nije nužno, samo je brže\n✔️ uzima se svaki dan, i na dane odmora\n✔️ osnova je 3 g dnevno\n\nKoji si mit ti vjerovao/la? Priznaj u komentarima 👇\n\nNaš 100% Kreatin je mikronizirani monohidrat, proizveden u Njemačkoj, a svaka serija testirana je u neovisnim laboratorijima. Link je u opisu profila.\n\nKreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama visokog intenziteta. Povoljan učinak postiže se dnevnim unosom od 3 g kreatina. Dodatak prehrani nije zamjena za raznoliku i uravnoteženu prehranu ni zdrav način života.",
-    "hashtags": ["#GymBeam", "#GymBeamHR", "#kreatin", "#kreatinmonohidrat", "#teretana", "#fitnesshrvatska", "#suplementi"],
+    "caption": "Oko kreatina kruži više mitova nego ponavljanja u tvom setu 😅\n\nProđi kroz 5 najčešćih i spremi 🔖 objavu za idući put kad netko u svlačionici krene s „ali čuo sam da…”\n\n✔️ punjenje nije nužno, samo je brže\n✔️ uzima se svaki dan, i na dane odmora\n✔️ osnova je 3 g dnevno\n\nKoji si mit ti vjerovao/la? Priznaj u komentarima 👇\n\nNaš 100% Kreatin je mikronizirani monohidrat, proizveden u Njemačkoj, a svaka serija testirana je u neovisnim laboratorijima. Link je u opisu profila.\n\nKreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama velikog intenziteta. Koristan učinak postiže se dnevnim unosom 3 g kreatina. Dodatak prehrani nije zamjena za raznoliku i uravnoteženu prehranu ni zdrav način života.",
+    "hashtags": [
+      "#GymBeam",
+      "#GymBeamHR",
+      "#kreatin",
+      "#kreatinmonohidrat",
+      "#teretana",
+      "#fitnesshrvatska",
+      "#suplementi"
+    ],
     "facts_used": [
       "loading 20 g/day first week; not necessary, just faster; 3 g/day ≈ 4 weeks — sources.md › 100% Kreatin",
       "any time of day, every day incl. rest days — sources.md › 100% Kreatin",
-      "EU claim + 3 g condition — sources.md › 100% Kreatin",
+      "EU claim, exact HR wording + 3 g condition + adults doing high-intensity exercise (EUR-Lex) — sources.md › 100% Kreatin",
       "vegan, not of animal origin — sources.md › 100% Kreatin",
       "1 scoop = 5 g once a day in 250–300 ml — sources.md › 100% Kreatin",
       "micronised, made in Germany, batch-tested by independent labs, Cologne List — sources.md › 100% Kreatin",
@@ -42,10 +109,31 @@
     "concept": "Product hero in GymBeam orange: the Just Whey jar centred, one origin-story headline and four verified reasons to buy around it.",
     "why_it_fits": "Products on the grid are always shown with real packaging and the logo readable. A clean, orange-dominant hero stands out between the creator reels and answers the buyer's questions (how much protein, what's inside, what flavours) in one glance.",
     "slides": [
-      { "n": 1, "type": "hero", "kicker": "JUST WHEY", "headline": "Protein iz mlijeka krava s pašnjaka.", "badges": ["22 g+ proteina u mjerici (30 g)", "Koncentrat + izolat + hidrolizat", "Probavni enzimi DigeZyme®", "9 okusa"], "rating": "4,7 ★ · 8.500+ recenzija na gymbeam.hr", "cta": "Link u opisu profila", "asset": "inputs/assets/just-whey-chocolate-2kg.jpg" }
+      {
+        "n": 1,
+        "type": "hero",
+        "kicker": "JUST WHEY",
+        "headline": "Protein iz mlijeka krava s pašnjaka.",
+        "badges": [
+          "22 g+ proteina u mjerici (30 g)",
+          "Koncentrat + izolat + hidrolizat",
+          "Probavni enzimi DigeZyme®",
+          "9 okusa"
+        ],
+        "rating": "4,7 ★ · 8.500+ recenzija na gymbeam.hr",
+        "cta": "Link u opisu profila",
+        "asset": "inputs/assets/just-whey-cutout.png"
+      }
     ],
     "caption": "Tvoj protein ima priču 🐄🌱\n\nJust Whey dolazi iz mlijeka krava koje slobodno pasu na pašnjacima. U svakoj mjerici (30 g) je najmanje 22 g proteina, i to kombinacija koncentrata, izolata i hidrolizata sirutke.\n\nŠto dobivaš:\n🥛 grass-fed sirutka\n🧪 dodani probavni enzimi DigeZyme®\n🔬 testiran u neovisnim laboratorijima u Njemačkoj\n🍫 9 okusa, od čokoladnog milkshakea do slanog karamela\n\nOcjena 4,7/5 od više od 8.500 recenzija na gymbeam.hr (stanje 29. 11. 2026.).\n\nKlikni link u opisu profila i odaberi svoj okus 🧡",
-    "hashtags": ["#GymBeam", "#GymBeamHR", "#JustWhey", "#protein", "#grassfed", "#fitnesshrvatska"],
+    "hashtags": [
+      "#GymBeam",
+      "#GymBeamHR",
+      "#JustWhey",
+      "#protein",
+      "#grassfed",
+      "#fitnesshrvatska"
+    ],
     "facts_used": [
       "grass-fed, pasture-raised cows — sources.md › Just Whey",
       "22 g+ protein per 30 g (lower of the two page values) — sources.md › Just Whey",
@@ -69,18 +157,71 @@
     "concept": "Meme-style reel: 'Tell me your Just Whey flavour and I'll tell you who you are' — four flavour personalities in quick cuts, ending on a one-word comment prompt.",
     "why_it_fits": "Reels are 8 of the last 12 posts and the brand already uses POV/meme framing. A one-word answer ('slani karamel!') is the lowest-effort comment possible, and the format shows the real flavour range without any claims.",
     "frames": [
-      { "from": 0.0, "to": 3.0, "text": "Reci mi koji Just Whey okus piješ…", "text2": "…i reći ću ti tko si 😏" },
-      { "from": 3.0, "to": 4.8, "flavour": "Čokoladni milkshake", "line": "Klasik. Ne mijenjaš ono što radi.", "emoji": "🍫" },
-      { "from": 4.8, "to": 6.6, "flavour": "Slani karamel", "line": "Treniraš teško, nagrađuješ se slatko.", "emoji": "🍯" },
-      { "from": 6.6, "to": 8.4, "flavour": "Cookies & cream", "line": "Cheat day ti je stanje uma.", "emoji": "🍪" },
-      { "from": 8.4, "to": 10.0, "flavour": "Bez okusa", "line": "Miješaš ga u zobene. Ti si planer.", "emoji": "🥣" },
-      { "from": 10.0, "to": 12.0, "text": "A ti? Napiši svoj okus 👇", "sub": "9 okusa · gymbeam.hr", "asset": "inputs/assets/just-whey-chocolate-2kg.jpg" }
+      {
+        "type": "hook",
+        "from": 0.0,
+        "to": 3.0,
+        "text": "Reci mi koji Just Whey okus piješ…",
+        "text2": "…i reći ću ti tko si 😏"
+      },
+      {
+        "type": "card",
+        "from": 3.0,
+        "to": 4.8,
+        "title": "Čokoladni milkshake",
+        "line": "Klasik. Ne mijenjaš ono što radi.",
+        "emoji": "🍫",
+        "asset": "inputs/assets/just-whey-chocolate-milkshake-1kg-cutout.png"
+      },
+      {
+        "type": "card",
+        "from": 4.8,
+        "to": 6.6,
+        "title": "Slani karamel",
+        "line": "Treniraš teško, nagrađuješ se slatko.",
+        "emoji": "🍯",
+        "asset": "inputs/assets/just-whey-salted-caramel-1kg-cutout.png"
+      },
+      {
+        "type": "card",
+        "from": 6.6,
+        "to": 8.4,
+        "title": "Cookies & cream",
+        "line": "Cheat day ti je stanje uma.",
+        "emoji": "🍪",
+        "asset": "inputs/assets/just-whey-cookies-cream-1kg-cutout.png"
+      },
+      {
+        "type": "card",
+        "from": 8.4,
+        "to": 10.0,
+        "title": "Bez okusa",
+        "line": "Miješaš ga u zobene. Ti si planer.",
+        "emoji": "🥣",
+        "asset": "inputs/assets/just-whey-unflavoured-1kg-cutout.png"
+      },
+      {
+        "type": "end",
+        "from": 10.0,
+        "to": 12.0,
+        "text": "A ti? Napiši svoj okus 👇",
+        "sub": "9 okusa · gymbeam.hr",
+        "asset": "inputs/assets/just-whey-cutout.png"
+      }
     ],
     "audio": "Silent master with an empty audio track. At publishing, add a trending sound from the Instagram library (human action).",
     "caption": "Okus odaje sve 😏\n\nČokoladni milkshake, slani karamel, cookies & cream ili bez okusa… Koji je tvoj? Napiši ga u komentar 👇\n\nNije ti okus u videu? Imamo ih 9: bez okusa, čokoladni milkshake, vanilija – sladoled, bijela čokolada – kokos, slani karamel, borovnica jogurt, banana, cookies & cream i gourmet vanilla. Obrani svoj u komentarima 🧡",
-    "hashtags": ["#GymBeam", "#GymBeamHR", "#JustWhey", "#protein", "#gymhumor", "#fitnesshrvatska"],
+    "hashtags": [
+      "#GymBeam",
+      "#GymBeamHR",
+      "#JustWhey",
+      "#protein",
+      "#gymhumor",
+      "#fitnesshrvatska"
+    ],
     "facts_used": [
-      "9 flavours with exact names — sources.md › Just Whey"
+      "9 flavours with exact names — sources.md › Just Whey",
+      "flavour packshots (official, gymbeam.hr) — sources.md › Just Whey"
     ],
     "background_prompt": null
   }

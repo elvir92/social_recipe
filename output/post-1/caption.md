@@ -20,6 +20,6 @@ Koji si mit ti vjerovao/la? Priznaj u komentarima 👇
 
 Naš 100% Kreatin je mikronizirani monohidrat, proizveden u Njemačkoj, a svaka serija testirana je u neovisnim laboratorijima. Link je u opisu profila.
 
-Kreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama visokog intenziteta. Povoljan učinak postiže se dnevnim unosom od 3 g kreatina. Dodatak prehrani nije zamjena za raznoliku i uravnoteženu prehranu ni zdrav način života.
+Kreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama velikog intenziteta. Koristan učinak postiže se dnevnim unosom 3 g kreatina. Dodatak prehrani nije zamjena za raznoliku i uravnoteženu prehranu ni zdrav način života.
 
 #GymBeam #GymBeamHR #kreatin #kreatinmonohidrat #teretana #fitnesshrvatska #suplementi

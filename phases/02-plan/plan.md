@@ -34,5 +34,11 @@ Status: **approved with edits** (human review, 2026-11-29).
    Replaced with "Što dobivaš:" and kept only the dated rating from the page.
 3. **Sugar claim removed.** The draft badge "Bez dodanog šećera" was dropped because
    the page contradicts itself on sugar.
-4. **Opening line.** The draft caption for Post 1 opened with "najistraženiji dodatak
+4. **Exact legal wording for creatine.** The first draft used a retailer's paraphrase
+   ("visokog intenziteta", "povoljan učinak"). Checked against the official Croatian
+   text of Regulation 432/2012 on EUR-Lex and changed to "velikog intenziteta" and
+   "Koristan učinak postiže se dnevnim unosom 3 g kreatina". The slide note now
+   reflects the claim's condition (adults who train intensively) instead of listing
+   sports, which read as an extension of the claim.
+5. **Opening line.** The draft caption for Post 1 opened with "najistraženiji dodatak
    u teretani" (unsourced). Replaced with a joke hook that makes no claim.

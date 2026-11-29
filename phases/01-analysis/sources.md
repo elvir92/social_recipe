@@ -22,7 +22,7 @@
 - [VERIFIED] Vegan (creatine is not of animal origin); listed on the Cologne List®
 - [VERIFIED] Rating 4.8 / 5 from 9,059 reviews (product page) — category page shows 9,073
 - [VERIFIED] Packshot: orange pouch, "GymBeam / Creatine Monohydrate / 100% Pure micronised / Unflavoured" — inputs/assets/creatine-pouch.jpg
-- [VERIFIED] EU-authorised claim, Croatian wording: "Kreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama visokog intenziteta." Condition: beneficial effect with a daily intake of 3 g. — Regulation (EU) 432/2012; Croatian wording as used on product labels in HR retail (e.g. polleosport.hr creatine listing). GymBeam's page paraphrases the same EFSA opinion at 3 g/day.
+- [VERIFIED] EU-authorised claim, official Croatian text: "Kreatin povećava tjelesne mogućnosti u uzastopnim kratkotrajnim vježbama velikog intenziteta." Conditions: only for food providing a daily intake of 3 g creatine; the consumer must be told that "koristan učinak postiže se dnevnim unosom 3 g kreatina"; only for food intended for adults performing high-intensity exercise. — Uredba Komisije (EU) br. 432/2012, Prilog — https://eur-lex.europa.eu/legal-content/HR/TXT/HTML/?uri=CELEX:32012R0432 — read 2026-11-29. (Note: some HR retail listings paraphrase this as "visokog intenziteta"; we use the official text.)
 
 ### Just Whey Grass-Fed Protein – GymBeam — https://gymbeam.hr/protein-just-whey-gymbeam.html
 - [VERIFIED] Whey protein from milk of grass-fed, pasture-raised cows ("krave koje slobodno pasu travu")
@@ -34,6 +34,7 @@
 - [VERIFIED] Third-party lab tested (microbiology, heavy metals) in Germany; on the Cologne List
 - [VERIFIED] Rating 4.7 / 5 from 8,565 reviews
 - [VERIFIED] Packshot: white jar "GymBeam JUST WHEY — Grass fed whey protein — Chocolate milkshake — Net wt. 2000 g" — inputs/assets/just-whey-chocolate-2kg.jpg
+- [VERIFIED] Flavour packshots (1 kg jars: Chocolate milkshake, Salted caramel, Cookies & cream, Unflavored) from the product page's own image gallery — inputs/assets/just-whey-*-1kg.jpg — cut-outs listed in inputs/assets/cutouts.json
 
 ## Assumptions
 - [ASSUMPTION] Audience is mostly 18–35 and mixed gender — inferred from the creators and models shown on the grid; no audience data is public.

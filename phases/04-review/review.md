@@ -32,6 +32,10 @@ Every PNG was opened at full size; the reel was checked at 0.5, 2.5, 4, 5.7, 7.5
    (white touches the outline). Added a convex-hull mode to `scripts/cutout.py` so
    the product pixels are never altered; a 5 px erosion trims the studio shadow.
 
+6. **Second pass (repo review):** the reel showed one chocolate jar for four flavours;
+   each flavour card now shows its own official 1 kg jar. Creatine claim wording
+   corrected to the official EUR-Lex Croatian text (see plan.md, edit 4).
+
 ## Human refinements of AI suggestions
 - **"22,5 g proteina" → "22 g+ proteina".** The AI picked the spec-field value; the
   same page's description promises "najmanje 22 g". On a public post the lower,
