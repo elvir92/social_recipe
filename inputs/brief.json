@@ -1,0 +1,38 @@
+{
+  "brand": "GymBeam Hrvatska",
+  "instagram": "https://www.instagram.com/gymbeamhr/",
+  "website": "https://gymbeam.hr",
+  "why_this_brand": "Recommended in the task; large, consistent visual identity (signature orange, own-brand packaging) and an active Croatian-language profile, so brand fit can be judged. Own-brand products with detailed product pages give verifiable facts.",
+  "products": [
+    { "name": "100% Kreatin (Creatine Monohydrate) – GymBeam", "url": "https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html" },
+    { "name": "Just Whey Grass-Fed Protein – GymBeam", "url": "https://gymbeam.hr/protein-just-whey-gymbeam.html" }
+  ],
+  "audience": "Active people 18–35 in Croatia who train in the gym or at home; beginners to intermediate supplement users who follow the brand for tips, deals and products.",
+  "goals": [
+    "Post 1: saves (educational value they come back to)",
+    "Post 2: purchase interest (clicks to the product / profile link)",
+    "Post 3: comments (conversation, reach)"
+  ],
+  "formats": ["carousel", "single image", "reel"],
+  "inspiration": [
+    "GymBeam's own seasonal 'Merry Fitmas' and Black Friday posts (bold text overlays, warm home settings)",
+    "Myth-vs-fact educational carousels common in fitness nutrition accounts"
+  ],
+  "avoid": [
+    "prices and discount percentages on media (they change)",
+    "health claims outside EU-authorised wording",
+    "real influencers or invented testimonials",
+    "competitor brands"
+  ],
+  "uploads": {
+    "logo": "inputs/assets/gymbeam-wordmark.svg (captured from gymbeam.hr header in Phase 01)",
+    "products": [
+      "inputs/assets/creatine-pouch.jpg (official packshot from gymbeam.hr)",
+      "inputs/assets/just-whey-chocolate-2kg.jpg (official packshot from gymbeam.hr)"
+    ],
+    "references": ["inputs/references/instagram/ig-01..04 (screenshots of @gymbeamhr)"]
+  },
+  "language": "hr-HR",
+  "answered_by": "default (demonstration run; answers prepared by the submitter)",
+  "date": "2026-11-29"
+}
